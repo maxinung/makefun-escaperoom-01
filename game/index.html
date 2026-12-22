@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Eleventh Hour — a clock-room escape</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="room-canvas" width="1280" height="720"></canvas>
+
+  <header id="hud" class="hidden">
+    <div id="hud-title">THE ELEVENTH HOUR</div>
+    <div id="hud-clock" title="Time left">10:00</div>
+    <div id="hud-score">Score 1000</div>
+    <button id="hint-button" type="button">Hint (H)</button>
+    <button id="sound-button" type="button">Sound on</button>
+  </header>
+
+  <div id="hover-label" class="hidden"></div>
+  <div id="toast" class="hidden" role="status"></div>
+
+  <section id="inspect-panel" class="hidden" aria-live="polite">
+    <button id="inspect-close" type="button" aria-label="Close">×</button>
+    <h2 id="inspect-name">Object</h2>
+    <p id="inspect-text"></p>
+    <div id="inspect-actions"></div>
+    <div id="keypad" class="hidden">
+      <div id="keypad-display">· · · · · ·</div>
+      <div id="keypad-grid"></div>
+    </div>
+    <div id="clock-controls" class="hidden">
+      <div id="clock-readout">11:47</div>
+      <div class="clock-buttons">
+        <button type="button" data-clock-step="60">Hour +</button>
+        <button type="button" data-clock-step="-60">Hour −</button>
+        <button type="button" data-clock-step="1">Minute +</button>
+        <button type="button" data-clock-step="-1">Minute −</button>
+        <button type="button" data-clock-step="13">Wind +13 min</button>
+      </div>
+    </div>
+  </section>
+
+  <nav id="inventory-bar" class="hidden" aria-label="Inventory">
+    <span id="inventory-caption">FOUND</span>
+    <div id="inventory-slots"></div>
+    <span id="objective-line">Find a way out before midnight.</span>
+  </nav>
+
+  <section id="title-screen">
+    <div class="title-card">
+      <p class="title-kicker">ONE ROOM · THREE LOCKS · THIRTEEN MINUTES</p>
+      <h1>THE ELEVENTH<br>HOUR</h1>
+      <p class="title-story">The clockmaker locked his workshop at 11:47 and never came back.
+      Everything you need is already in the room — the stopped clock, the circled
+      calendar, and whatever the plant pot is hiding.</p>
+      <label class="timer-toggle"><input type="checkbox" id="timer-checkbox" checked>
+        Play against a 10-minute countdown</label>
+      <button id="start-button" type="button">Step inside</button>
+      <p class="title-help">Click objects to inspect them · click an inventory item, then its lock ·
+      H for a hint · Esc to close a panel</p>
+    </div>
+  </section>
+
+  <section id="win-screen" class="hidden">
+    <div class="title-card">
+      <p class="title-kicker">THE DOOR SWINGS OPEN</p>
+      <h1>OUT, WITH<br>MINUTES TO SPARE</h1>
+      <p id="win-summary"></p>
+      <div id="win-stats"></div>
+      <button id="again-button" type="button">Play it again</button>
+    </div>
+  </section>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/state.js"></script>
+<script src="src/audio-synth.js"></script>
+<script src="src/canvas-textures.js"></script>
+<script src="src/room-shell.js"></script>
+<script src="src/furniture-props.js"></script>
+<script src="src/clock-and-panel.js"></script>
+<script src="src/inventory-ui.js"></script>
+<script src="src/inspect-ui.js"></script>
+<script src="src/puzzle-logic.js"></script>
+<script src="src/input-raycast.js"></script>
+<script src="src/hints-and-score.js"></script>
+<script src="src/shot-mode.js"></script>
+<script src="src/boot.js"></script>
+</body>
+</html>
